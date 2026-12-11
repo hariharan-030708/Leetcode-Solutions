@@ -1,14 +1,15 @@
 class Solution {
     public int missingNumber(int[] nums) {
-
         int n = nums.length;
-
-        int sum = n * (n + 1) / 2;
-
-        for (int i = 0; i < n; i++) {
-            sum = sum - nums[i];
+        int[] hash = new int[n+1];
+        for(int i=0; i<n; i++) {
+            hash[nums[i]] = 1;
         }
-
-        return sum;
+        for(int i=0; i<n+1; i++) {
+            if(hash[i] == 0) {
+                return i;
+            }
+        }
+        return -1;
     }
 }
